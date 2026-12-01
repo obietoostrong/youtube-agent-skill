@@ -1,3 +1,7 @@
+# SUPERSEDED: see output/UPLOAD-NOTES.md and video/scenes.py for the checked version
+
+The Cochrane review in the table below covers muscle soreness, not injury. The injury claim rests on Behm et al. 2016. The finished video follows the corrected script.
+
 # Episode 1: Does stretching before a workout prevent injury?
 
 Format: Myth Check, faceless, about 6 minutes, voiceover over animated X-ray style visuals.
