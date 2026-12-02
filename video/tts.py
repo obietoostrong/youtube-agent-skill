@@ -3,7 +3,7 @@ import json, os, soundfile as sf, numpy as np
 from kokoro_onnx import Kokoro
 from scenes import SCENES
 OUT="/home/user/obietoostrong/ep1/audio"; os.makedirs(OUT,exist_ok=True)
-K="/home/user/obietoostrong/kokoro/"
+K="/opt/kokoro/" if os.path.exists("/opt/kokoro/voices-v1.0.bin") else "/home/user/obietoostrong/kokoro/"
 k=Kokoro(K+"kokoro-v1.0.int8.onnx",K+"voices-v1.0.bin")
 dur={}
 for name,sc in SCENES.items():
