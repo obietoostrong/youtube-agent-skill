@@ -71,10 +71,10 @@ function headline(lines, lt, y = 250, size = 96, color = '#fff') { return lines.
 /* ---------- backgrounds ---------- */
 function bg(c1, c2, floorY, t) {
   let g = `<defs><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`;
-  g += rect(0, 0, 1080, 1920, 'url(#bgg)');
+  g += rect(-1500, -1500, 4080, 5000, 'url(#bgg)');
   for (let i = 0; i < 14; i++) g += circ((i * 211) % 1080, 140 + ((i * 337) % 1000) + Math.sin(t + i) * 8, 3 + (i % 3), '#fff', 'opacity=".25"');
-  g += rect(0, floorY, 1080, 1920 - floorY, 'rgba(0,0,0,.28)');
-  g += rect(0, floorY, 1080, 6, 'rgba(255,255,255,.18)');
+  g += rect(-1500, floorY, 4080, 3000, 'rgba(0,0,0,.28)');
+  g += rect(-1500, floorY, 4080, 6, 'rgba(255,255,255,.18)');
   return g;
 }
 
@@ -407,12 +407,12 @@ function captions(t) {
   const size = Math.min(82, 980 / (len * 0.6));
   const k = eBack((t - c.start) / 0.18);
   const tsp = c.words.map(w => `<tspan fill="${w.k ? GOLD : '#fff'}">${w.w} </tspan>`).join('');
-  return `<g transform="translate(540 1640) scale(${(0.9 + 0.1 * clamp(k)).toFixed(3)})"><text font-size="${size.toFixed(1)}" font-weight="900" text-anchor="middle" stroke="#0b1020" stroke-width="${(size * 0.16).toFixed(1)}" paint-order="stroke" stroke-linejoin="round">${tsp}</text></g>`;
+  return `<g transform="translate(540 1370) scale(${(0.9 + 0.1 * clamp(k)).toFixed(3)})"><text font-size="${size.toFixed(1)}" font-weight="900" text-anchor="middle" stroke="#0b1020" stroke-width="${(size * 0.16).toFixed(1)}" paint-order="stroke" stroke-linejoin="round">${tsp}</text></g>`;
 }
 function overlay(sc, lt) {
   let g = `<text x="540" y="96" font-size="34" font-weight="800" letter-spacing="7" fill="rgba(255,255,255,.55)" text-anchor="middle">STRONGER DAILY</text>`;
   const src = TL.sources[sc.id];
-  if (src) g += `<text x="540" y="1830" font-size="34" font-weight="700" fill="#b9c9de" text-anchor="middle" stroke="#0b1020" stroke-width="5" paint-order="stroke">Source: ${src}</text>`;
+  if (src) g += `<text x="540" y="1450" font-size="32" font-weight="700" fill="#b9c9de" text-anchor="middle" stroke="#0b1020" stroke-width="5" paint-order="stroke">Source: ${src}</text>`;
   const pr = clamp(sc.gt / TL.total);
   g += rect(0, 1904, 1080 * pr, 16, GOLD);
   return g;
@@ -422,7 +422,8 @@ window.frame = function (t) {
   const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
   const lt = t - sc.start;
   sc.gt = t;
-  document.getElementById('s').innerHTML = SCENES[sc.id](lt, sc.end - sc.start) + overlay(sc, lt) + captions(t);
+  const S = 0.78, A = 150;
+  document.getElementById('s').innerHTML = `<g transform="translate(${f1(540 * (1 - S))} ${A}) scale(${S})">` + SCENES[sc.id](lt, sc.end - sc.start) + '</g>' + overlay(sc, lt) + captions(t);
 };
 </script>
 </body>
