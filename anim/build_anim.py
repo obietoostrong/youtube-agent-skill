@@ -24,8 +24,9 @@ def parse(t):
     return words
 files = tts_all(); chunks, scenes, t0, i = [], [], 0.0, 0
 for si, sc in enumerate(mod.SCENES):
-    start = t0
+    start = t0; lstarts = []
     for li, t in enumerate(sc["lines"]):
+        lstarts.append(t0)
         info = sf.info(files[i]); d = info.duration; i += 1
         sp = d - PAD; words = parse(t); groups, cur = [], []
         for w in words:
@@ -36,7 +37,7 @@ for si, sc in enumerate(mod.SCENES):
         for g, w in zip(groups, wt):
             dur = sp * w / tot; chunks.append(dict(start=c0, end=c0 + dur, words=g)); c0 += dur
         t0 += d
-    scenes.append(dict(id=sc["id"], start=start, end=t0))
+    scenes.append(dict(id=sc["id"], start=start, end=t0, lines=lstarts))
 tl = dict(total=t0, scenes=scenes, chunks=chunks, sources=getattr(mod, "SOURCES", {}))
 json.dump(tl, open(OUT + "/timeline.json", "w"))
 # merged audio
