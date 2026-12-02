@@ -1,0 +1,205 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#0b1020}
+svg{display:block;font-family:'Inter','DejaVu Sans',sans-serif}
+</style>
+<body><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const TL = window.TIMELINE;           // injected: {total, scenes:[{id,start,end}], chunks:[{start,end,words:[{w,k}]}], sources:{id:text}}
+const GOLD = '#ffd23f', ORANGE = '#ff7a3d', NAVY = '#2b3a67', SKIN = '#e8b48a', ICE = '#9fe3ff', WATER = '#3aa8ff';
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eOut = k => 1 - Math.pow(1 - clamp(k), 3);
+const eBack = k => { k = clamp(k); const c = 1.70158; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const V = (a, l) => [Math.cos(a * Math.PI / 180) * l, Math.sin(a * Math.PI / 180) * l];
+const P = (p, q) => [p[0] + q[0], p[1] + q[1]];
+const f1 = n => n.toFixed(1);
+
+function line(a, b, w, c, op = 1) { return `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${c}" stroke-width="${f1(w)}" stroke-linecap="round" opacity="${op}"/>`; }
+function circ(x, y, r, fill, extra = '') { return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${fill}" ${extra}/>`; }
+function rect(x, y, w, h, fill, r = 0, extra = '') { return `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0, w))}" height="${f1(Math.max(0, h))}" rx="${r}" fill="${fill}" ${extra}/>`; }
+function text(x, y, s, size, fill, extra = '') { return `<text x="${f1(x)}" y="${f1(y)}" font-size="${size}" font-weight="900" fill="${fill}" text-anchor="middle" stroke="#0b1020" stroke-width="${size * 0.12}" paint-order="stroke" stroke-linejoin="round" ${extra}>${s}</text>`; }
+function grp(tx, ty, sc, inner, op = 1) { return `<g transform="translate(${f1(tx)} ${f1(ty)}) scale(${sc.toFixed(3)})" opacity="${op}">${inner}</g>`; }
+
+/* ---------- character ---------- */
+function fig(hx, hy, s, p, o = {}) {
+  const sho = P([hx, hy], V(p.torso, 150 * s)), neck = P(sho, V(p.torso, 16 * s)), hd = P(neck, V(p.hd, 34 * s));
+  const arm = i => { const e = P(sho, V(p.ua[i], 80 * s)); const w = P(e, V(p.fa[i], 75 * s)); return [e, w]; };
+  const leg = i => { const k = P([hx, hy], V(p.th[i], 112 * s)); const a = P(k, V(p.sh[i], 112 * s)); return [k, a]; };
+  let g = '';
+  const [e1, w1] = arm(0), [k1, a1] = leg(0), [e0, w0] = arm(1), [k0, a0] = leg(1);
+  const drawLeg = (k, a, dark) => line([hx, hy], k, 28 * s, dark ? '#1f2a52' : NAVY) + line(k, a, 26 * s, dark ? '#1f2a52' : NAVY) + `<ellipse cx="${f1(a[0] + 12 * s)}" cy="${f1(a[1] + 6 * s)}" rx="${f1(24 * s)}" ry="${f1(12 * s)}" fill="${dark ? '#bbb' : '#f2f2f2'}"/>`;
+  const drawArm = (e, w, dark) => line(sho, e, 22 * s, dark ? '#d9602c' : ORANGE) + line(e, w, 18 * s, dark ? '#c99a74' : SKIN) + circ(w[0], w[1], 10 * s, dark ? '#c99a74' : SKIN);
+  if (!o.noLegs) g += drawLeg(k1, a1, true);
+  g += drawArm(e1, w1, true);
+  g += line([hx, hy], sho, 56 * s, ORANGE);
+  if (!o.noLegs) g += drawLeg(k0, a0, false);
+  g += drawArm(e0, w0, false);
+  if (o.db) { const w = o.db === 1 ? w0 : w1; g += line(P(w, [-26 * s, 0]), P(w, [26 * s, 0]), 8 * s, '#999') + rect(w[0] - 40 * s, w[1] - 16 * s, 18 * s, 32 * s, '#444', 4) + rect(w[0] + 22 * s, w[1] - 16 * s, 18 * s, 32 * s, '#444', 4); }
+  g += circ(hd[0], hd[1], 36 * s, '#1a1a22');
+  const look = o.look || 1, ew = o.wide ? 1.35 : 1;
+  g += circ(hd[0] + 4 * s, hd[1] - 4 * s, 11 * s * ew, '#fff') + circ(hd[0] + 20 * s, hd[1] - 4 * s, 11 * s * ew, '#fff');
+  g += circ(hd[0] + (4 + 3 * look) * s, hd[1] - 4 * s, 5 * s, '#111') + circ(hd[0] + (20 + 3 * look) * s, hd[1] - 4 * s, 5 * s, '#111');
+  if (o.mouth) g += `<ellipse cx="${f1(hd[0] + 16 * s)}" cy="${f1(hd[1] + 17 * s)}" rx="${f1(8 * s)}" ry="${f1(o.mouth * 7 * s)}" fill="#fff"/>`;
+  return g;
+}
+const STAND = () => ({ torso: -90, hd: -90, ua: [95, 85], fa: [95, 85], th: [93, 87], sh: [90, 90] });
+
+/* ---------- props ---------- */
+function tub(x, y, w, h, t, op = 1) {
+  let g = rect(x, y, w, h, '#cfe9ff', 40);
+  g += rect(x + 14, y + 18, w - 28, h - 30, WATER, 30, 'opacity=".9"');
+  for (let i = 0; i < 7; i++) { const cx = x + 60 + (i * (w - 120)) / 6 + Math.sin(t * 2 + i) * 6, cy = y + 40 + Math.sin(t * 2.6 + i * 1.7) * 7 + (i % 2) * 22; g += `<rect x="${f1(cx - 22)}" y="${f1(cy - 22)}" width="44" height="44" rx="9" fill="${ICE}" opacity=".85" transform="rotate(${f1(Math.sin(t + i) * 12)} ${f1(cx)} ${f1(cy)})"/>`; }
+  return `<g opacity="${op}">${g}</g>`;
+}
+function bike(cx, gy, s, t) {
+  let g = circ(cx - 110 * s, gy - 60 * s, 60 * s, 'none', `stroke="#ddd" stroke-width="${8 * s}"`) + circ(cx + 120 * s, gy - 60 * s, 60 * s, 'none', `stroke="#ddd" stroke-width="${8 * s}"`);
+  g += line([cx - 110 * s, gy - 60 * s], [cx, gy - 200 * s], 8 * s, '#bbb') + line([cx, gy - 200 * s], [cx + 120 * s, gy - 60 * s], 8 * s, '#bbb') + line([cx + 100 * s, gy - 120 * s], [cx + 100 * s, gy - 230 * s], 8 * s, '#bbb') + line([cx - 40 * s, gy - 215 * s], [cx - 40 * s, gy - 190 * s], 8 * s, '#bbb');
+  return g;
+}
+function phone(cx, cy, s, t) {
+  let g = rect(cx - 150 * s, cy - 260 * s, 300 * s, 520 * s, '#1b2236', 36 * s, `stroke="#fff" stroke-width="${6 * s}"`);
+  g += rect(cx - 120 * s, cy - 220 * s, 240 * s, 300 * s, '#2c3e6b', 18 * s);
+  g += rect(cx - 90 * s, cy + 120 * s, 180 * s, 60 * s, '#2f7bff', 30 * s);
+  g += `<text x="${f1(cx)}" y="${f1(cy + 162 * s)}" font-size="${34 * s}" font-weight="900" fill="#fff" text-anchor="middle">SEND</text>`;
+  return g;
+}
+function badge(x, y, r, label, sub, k) { const s = eBack(k); return grp(x, y, s, circ(0, 0, r, GOLD) + `<text y="${-r * 0.05}" font-size="${r * 0.62}" font-weight="900" text-anchor="middle" fill="#0b1020">${label}</text><text y="${r * 0.4}" font-size="${r * 0.3}" font-weight="900" text-anchor="middle" fill="#0b1020">${sub}</text>`); }
+function headline(lines, lt, y = 250, size = 96, color = '#fff') { return lines.map((s, i) => { const k = eBack((lt - i * 0.12) / 0.45); return grp(540, y + i * (size + 8), k, text(0, 0, s, size, i === lines.length - 1 && lines.length > 1 ? GOLD : color), clamp(k * 2)); }).join(''); }
+
+/* ---------- backgrounds ---------- */
+function bg(c1, c2, floorY, t) {
+  let g = `<defs><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`;
+  g += rect(0, 0, 1080, 1920, 'url(#bgg)');
+  for (let i = 0; i < 14; i++) g += circ((i * 211) % 1080, 140 + ((i * 337) % 1000) + Math.sin(t + i) * 8, 3 + (i % 3), '#fff', 'opacity=".25"');
+  g += rect(0, floorY, 1080, 1920 - floorY, 'rgba(0,0,0,.28)');
+  g += rect(0, floorY, 1080, 6, 'rgba(255,255,255,.18)');
+  return g;
+}
+
+/* ---------- scenes ---------- */
+const GY = 1230;
+const SCENES = {
+  hook(lt, D) {
+    let g = bg('#1f2a44', '#101830', GY, lt);
+    g += headline(['COLD PLUNGE', 'AFTER LIFTING?'], lt);
+    const k = 0.5 - 0.5 * Math.cos(lt * 2 * Math.PI / 1.6);
+    const p = STAND(); p.ua = [96, 96]; p.fa = [96, 90 - 130 * k];
+    g += fig(300, GY - 224, 1.35, p, { db: 2, mouth: 0.6 });
+    const tk = eBack((lt - 2.2) / 0.7);
+    g += grp((1 - tk) * 500, 0, 1, tub(560, 950, 440, 280, lt, clamp(tk * 3)));
+    g += grp(790, 800 + Math.sin(lt * 3) * 10, clamp(tk), text(0, 0, '❄', 150, ICE));
+    return g;
+  },
+  feels(lt, D) {
+    let g = bg('#12304f', '#0a1a30', GY, lt);
+    g += headline(['IT FEELS', 'LIKE RECOVERY'], lt);
+    const sh = Math.sin(lt * 90) * 3;
+    const p = { torso: -84, hd: -88, ua: [60, 55], fa: [10, 5], th: [8, 4], sh: [20, 15] };
+    g += fig(430 + sh, 1060, 1.6, p, { wide: true, mouth: 0.5, look: 1 });
+    g += tub(140, 1000, 800, 330, lt);
+    g += grp(790, 800 + Math.sin(lt * 20) * 5, eBack((lt - 0.8) / 0.4), text(0, 0, 'BRRR', 110, ICE, `transform="rotate(${f1(Math.sin(lt * 14) * 4)})"`));
+    return g;
+  },
+  study1(lt, D) {
+    let g = bg('#17324a', '#0b1c2c', GY, lt);
+    g += headline(['12-WEEK STUDY'], lt, 250, 104);
+    g += badge(540, 560, 140, '12', 'WEEKS', (lt - 0.6) / 0.5);
+    const kL = eBack((lt - 2.2) / 0.6), kR = eBack((lt - 4.2) / 0.6);
+    // left: cold water
+    g += grp(0, (1 - kL) * 300, 1, fig(250, 1150, 1.0, { torso: -84, hd: -88, ua: [60, 55], fa: [10, 5], th: [8, 4], sh: [20, 15] }, { noLegs: true, mouth: 0.4 }) + tub(70, 1100, 360, 220, lt) + text(250, 1420, 'COLD WATER', 46, ICE), clamp(kL * 3));
+    // right: bike
+    const w = lt * 7;
+    const pp = { torso: -70, hd: -80, ua: [20, 15], fa: [0, -5], th: [60 + 30 * Math.sin(w), 60 - 30 * Math.sin(w)], sh: [100 - 30 * Math.sin(w + 1.2), 100 + 30 * Math.sin(w + 1.2)] };
+    g += grp((1 - kR) * 300, 0, 1, bike(810, GY + 20, 1.0, lt) + fig(790, 1020, 1.0, pp, { mouth: 0.3 }) + text(790, 1420, 'ACTIVE RECOVERY', 42, GOLD), clamp(kR * 3));
+    return g;
+  },
+  result1(lt, D) {
+    let g = bg('#1b2f45', '#0c1a2b', GY, lt);
+    g += headline(['THE RESULT'], lt, 250, 108);
+    const kc = eOut((lt - 0.8) / 1.2), ka = eOut((lt - 1.6) / 1.6);
+    g += rect(210, GY - 360 * kc, 270, 360 * kc, WATER, 18) + rect(600, GY - 620 * ka, 270, 620 * ka, GOLD, 18);
+    g += text(345, GY + 90, 'COLD', 56, ICE) + text(735, GY + 90, 'ACTIVE', 56, GOLD);
+    const kt = eBack((lt - 2.8) / 0.5);
+    g += grp(735, GY - 700, kt, text(0, 0, '↑ MORE MUSCLE', 60, '#fff') + text(0, 75, '↑ MORE STRENGTH', 60, GOLD));
+    g += text(540, GY + 170, 'illustrative, not to scale', 34, '#9bb0c9');
+    return g;
+  },
+  study2(lt, D) {
+    let g = bg('#241c3d', '#110c24', GY, lt);
+    g += headline(['A LATER STUDY'], lt, 250, 100);
+    g += text(540, 470, 'MUSCLE FIBER GROWTH', 54, '#fff');
+    const kg = eOut((lt - 0.8) / 1.5);
+    for (let i = 0; i < 4; i++) { const x = 130 + i * 70; g += rect(x, 520 + (1 - kg) * 0, 46 * (0.6 + 0.0 * kg + 0.0), 220, WATER, 23); }
+    for (let i = 0; i < 4; i++) { const x = 600 + i * 90; g += rect(x, 520, 62 * (0.6 + 0.4 * kg), 220, GOLD, 31); }
+    g += text(270, 800, 'COLD: BLUNTED', 46, ICE) + text(790, 800, 'NO ICE BATH', 46, GOLD);
+    g += text(540, 1010, 'STRENGTH GAIN', 54, '#fff');
+    const ks = eOut((lt - 3.2) / 1.2);
+    g += rect(200, 1250 - 200 * ks, 260, 200 * ks, WATER, 18) + rect(620, 1250 - 200 * ks, 260, 200 * ks, GOLD, 18);
+    g += grp(540, 1330, eBack((lt - 4.6) / 0.5), text(0, 0, 'NOT CLEARLY HURT', 62, '#fff'));
+    return g;
+  },
+  meta(lt, D) {
+    let g = bg('#1e3040', '#0c1823', GY, lt);
+    g += headline(['POOLING THE', 'STUDIES'], lt, 250, 100);
+    for (let i = 0; i < 9; i++) {
+      const d = 0.6 + i * 0.25, k = eOut((lt - d) / 0.7);
+      const x = 190 + (i % 3) * 300 + (i % 2) * 20, y = lerp(-200, 560 + Math.floor(i / 3) * 90, k);
+      g += `<g transform="rotate(${f1(Math.sin(i * 5) * 10)} ${x} ${y})">` + rect(x - 60, y - 75, 120, 150, '#fff', 8) + rect(x - 40, y - 50, 80, 8, '#9aa7b8') + rect(x - 40, y - 28, 80, 8, '#9aa7b8') + rect(x - 40, y - 6, 55, 8, '#9aa7b8') + `</g>`;
+    }
+    const tilt = 6 * eOut((lt - 3.4) / 1.0);
+    g += `<g transform="rotate(${f1(-tilt)} 540 1120)">` + rect(190, 1112, 700, 16, '#ddd', 8) + rect(190, 1128, 160, 8, WATER, 4) + rect(730, 1128, 160, 8, GOLD, 4) + `</g>` + rect(528, 1120, 24, 140, '#bbb', 8) + rect(420, 1250, 240, 24, '#bbb', 12);
+    g += grp(540, 1400, eBack((lt - 3.6) / 0.5), text(0, 0, 'SMALL EFFECT', 76, GOLD));
+    g += grp(540, 1470, eBack((lt - 5.6) / 0.5), text(0, 0, 'ICE BATHS: UNCLEAR', 56, '#fff'));
+    return g;
+  },
+  verdict(lt, D) {
+    let g = bg('#1f2a44', '#101830', GY, lt);
+    g += headline(['THINK TWICE', 'AFTER LIFTING'], lt, 250, 104);
+    const p = STAND(); p.ua = [60, 85]; p.fa = [-125, 85];
+    g += fig(330, GY - 224, 1.35, p, { mouth: 0.2, look: 1 });
+    const kb = eBack((lt - 0.8) / 0.6);
+    g += grp(760, 760, kb, `<ellipse cx="0" cy="0" rx="190" ry="130" fill="#fff"/>` + circ(-170, 150, 22, '#fff') + circ(-210, 200, 12, '#fff') + grp(0, 20, 0.5, tub(-250, -60, 500, 300, lt)));
+    g += grp(540, 1420, eBack((lt - 3.6) / 0.5), text(0, 0, 'NOT MEDICAL ADVICE', 52, '#9bb0c9'));
+    return g;
+  },
+  cta(lt, D) {
+    let g = bg('#2a1d4a', '#120b26', GY, lt);
+    g += headline(['SEND THIS TO', 'YOUR ICE BATH', 'FRIEND'], lt, 230, 92);
+    const bob = Math.sin(lt * 4) * 8;
+    g += phone(540, 920 + bob, 1.0, lt);
+    const tap = clamp((lt - 1.2) / 0.3) * (1 - clamp((lt - 1.6) / 0.3));
+    g += circ(540, 1085 + bob, 24 + tap * 30, GOLD, `opacity="${f1(0.7 * (tap > 0 ? 1 : 0))}"`);
+    g += grp(540, 1420, eBack((lt - 2.8) / 0.5), text(0, 0, 'FOLLOW FOR MORE', 72, GOLD) + text(0, 80, 'FITNESS MYTHS, CHECKED', 52, '#fff'));
+    return g;
+  },
+};
+
+/* ---------- captions + overlay ---------- */
+function captions(t) {
+  const c = TL.chunks.find(c => t >= c.start && t < c.end);
+  if (!c) return '';
+  const len = c.words.map(w => w.w).join(' ').length;
+  const size = Math.min(82, 980 / (len * 0.6));
+  const k = eBack((t - c.start) / 0.18);
+  const tsp = c.words.map(w => `<tspan fill="${w.k ? GOLD : '#fff'}">${w.w} </tspan>`).join('');
+  return `<g transform="translate(540 1640) scale(${(0.9 + 0.1 * clamp(k)).toFixed(3)})"><text font-size="${size.toFixed(1)}" font-weight="900" text-anchor="middle" stroke="#0b1020" stroke-width="${(size * 0.16).toFixed(1)}" paint-order="stroke" stroke-linejoin="round">${tsp}</text></g>`;
+}
+function overlay(sc, lt) {
+  let g = `<text x="540" y="96" font-size="34" font-weight="800" letter-spacing="7" fill="rgba(255,255,255,.55)" text-anchor="middle">STRONGER DAILY</text>`;
+  const src = TL.sources[sc.id];
+  if (src) g += `<text x="540" y="1830" font-size="34" font-weight="700" fill="#b9c9de" text-anchor="middle" stroke="#0b1020" stroke-width="5" paint-order="stroke">Source: ${src}</text>`;
+  const pr = clamp(sc.gt / TL.total);
+  g += rect(0, 1904, 1080 * pr, 16, GOLD);
+  return g;
+}
+
+window.frame = function (t) {
+  const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
+  const lt = t - sc.start;
+  sc.gt = t;
+  document.getElementById('s').innerHTML = SCENES[sc.id](lt, sc.end - sc.start) + overlay(sc, lt) + captions(t);
+};
+</script>
+</body>
