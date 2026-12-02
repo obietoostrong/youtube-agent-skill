@@ -174,6 +174,89 @@ const SCENES = {
     g += grp(540, 1420, eBack((lt - 2.8) / 0.5), text(0, 0, 'FOLLOW FOR MORE', 72, GOLD) + text(0, 80, 'FITNESS MYTHS, CHECKED', 52, '#fff'));
     return g;
   },
+
+  s_hook(lt, D) {
+    let g = bg('#1f2a44', '#101830', GY, lt);
+    g += headline(['STRETCH BEFORE', 'YOU LIFT?'], lt);
+    const sc = 1.35, k = 0.5 - 0.5 * Math.cos(lt * 2 * Math.PI / 3.2), hy = GY - 224 * sc, hx = 400;
+    const p = { torso: -90 + 125 * k, hd: -90 + 150 * k, ua: [95, 95], fa: [95, 95], th: [90, 90], sh: [90, 90] };
+    g += circ(hx + 10, hy + 60 * sc, 60 * sc, '#ff3b30', `opacity="${f1(0.15 + 0.3 * k)}"`);
+    g += fig(hx, hy, sc, p, { mouth: 0.3, wide: k > 0.8 });
+    g += grp(840, 760 + Math.sin(lt * 3) * 10, eBack((lt - 1.2) / 0.5), text(0, 0, '?', 220, GOLD));
+    return g;
+  },
+  s_injury(lt, D) {
+    let g = bg('#17324a', '#0b1c2c', GY, lt);
+    g += headline(['INJURY:', 'NO CLEAR EFFECT'], lt, 250, 96);
+    const sc = 1.2, hy = GY - 224 * sc, hx = 330, k = 0.88 + Math.sin(lt * 3) * 0.02;
+    const p = { torso: -90 + 125 * k, hd: -90 + 150 * k, ua: [95, 95], fa: [95, 95], th: [90, 90], sh: [90, 90] };
+    g += fig(hx, hy, sc, p, { mouth: 0.2 });
+    const k2 = eBack((lt - 1.4) / 0.6);
+    g += grp(790, 800, k2, `<path d="M0,-150 L120,-100 L120,30 Q120,140 0,190 Q-120,140 -120,30 L-120,-100 Z" fill="${NAVY}" stroke="#fff" stroke-width="10"/>` + text(0, 70, '?', 200, GOLD));
+    return g;
+  },
+  s_perf(lt, D) {
+    let g = bg('#1b2f45', '#0c1a2b', GY, lt);
+    g += headline(['LONG HOLDS', 'COST POWER'], lt, 250, 100);
+    const base = 760, kd = eOut((lt - 1.0) / 1.2), ku = eOut((lt - 4.5) / 1.2);
+    g += rect(120, base - 3, 840, 6, '#fff', 3, 'opacity=".6"');
+    g += rect(210, base, 270, 300 * kd, WATER, 18) + rect(600, base - 160 * ku, 270, 160 * ku, GOLD, 18);
+    g += text(345, base - 40, 'STATIC 60s+', 44, ICE) + text(735, base + 220, 'DYNAMIC', 44, GOLD);
+    g += grp(345, base + 400, eBack((lt - 2.0) / 0.5), text(0, 0, '↓ SMALL TO', 54, '#fff') + text(0, 64, 'MODERATE DROP', 54, ICE));
+    g += grp(735, base + 330, eBack((lt - 5.0) / 0.5), text(0, 0, '↑ SMALL GAINS', 54, GOLD));
+    g += text(540, 1480, 'illustrative, not to scale', 34, '#9bb0c9');
+    return g;
+  },
+  s_sore(lt, D) {
+    let g = bg('#241c3d', '#110c24', GY, lt);
+    g += headline(['NEXT-DAY', 'SORENESS?'], lt, 250, 104);
+    const sc = 1.35, hy = GY - 224 * sc, p = STAND(); p.ua = [70, 85]; p.fa = [100, 85];
+    g += fig(330, hy, sc, p, { mouth: 0.6, wide: true });
+    g += circ(330 + 8, hy + 60 * sc, 55, '#ff3b30', `opacity="${f1(0.25 + 0.15 * Math.sin(lt * 6))}"`);
+    g += grp(700, 760, eBack((lt - 0.6) / 0.4), text(0, 0, 'OW', 120, '#ff6b5e', `transform="rotate(${f1(Math.sin(lt * 10) * 5)})"`));
+    g += grp(700, 1000, eBack((lt - 3.2) / 0.5), text(0, 0, 'NO MEANINGFUL', 62, GOLD) + text(0, 74, 'DIFFERENCE', 62, GOLD) + text(0, 150, 'BEFORE OR AFTER', 42, '#fff'));
+    return g;
+  },
+  s_warm(lt, D) {
+    let g = bg('#12304f', '#0a1a30', GY, lt);
+    g += headline(['A STRUCTURED', 'WARM-UP'], lt, 250, 100);
+    g += badge(850, 600, 130, '20', 'MIN', (lt - 2.0) / 0.5);
+    const w = lt * 8, sc = 1.35, hy = GY - 224 * sc;
+    const p = { torso: -84, hd: -86, ua: [85 - 40 * Math.sin(w), 85 + 40 * Math.sin(w)], fa: [15 - 40 * Math.sin(w), 15 + 40 * Math.sin(w)], th: [85 + 38 * Math.sin(w), 85 - 38 * Math.sin(w)], sh: [110 + 25 * Math.sin(w + 1), 110 - 25 * Math.sin(w + 1)] };
+    g += fig(360, hy - Math.abs(Math.sin(w)) * 14, sc, p, { mouth: 0.3 });
+    const bx = 760, by = GY - 40 - Math.abs(Math.sin(lt * 5)) * 110;
+    g += circ(bx, by, 42, '#fff') + circ(bx, by, 16, '#222');
+    g += grp(540, 1420, eBack((lt - 3.6) / 0.5), text(0, 0, 'YOUNG FEMALE FOOTBALLERS', 46, '#fff'));
+    return g;
+  },
+  s_diy(lt, D) {
+    let g = bg('#1f2a44', '#101830', GY, lt);
+    g += headline(['A SIMPLE', 'WARM-UP'], lt, 250, 104);
+    const rows = ['2 MIN EASY CARDIO', 'LEG SWINGS + HIP CIRCLES', 'LIGHTER FIRST SET'];
+    rows.forEach((r, i) => {
+      const k = eBack((lt - 1.2 - i * 2.2) / 0.5), y = 640 + i * 190;
+      g += grp(540, y, k, rect(-440, -70, 880, 140, 'rgba(255,255,255,.1)', 30) + circ(-360, 0, 46, GOLD) + `<text x="-360" y="20" font-size="58" font-weight="900" text-anchor="middle" fill="#0b1020">${i + 1}</text>` + `<text x="-290" y="18" font-size="48" font-weight="900" fill="#fff">${r}</text>`, clamp(k * 2));
+    });
+    g += text(540, 1330, 'General practice, not from the studies', 38, '#ffb4ad');
+    return g;
+  },
+  s_verdict(lt, D) {
+    let g = bg('#1b2f45', '#0c1a2b', GY, lt);
+    g += headline(['WARM UP', 'FIRST'], lt, 250, 130);
+    const w = lt * 8, sc = 1.35, hy = GY - 224 * sc;
+    const p = { torso: -84, hd: -86, ua: [85 - 40 * Math.sin(w), 85 + 40 * Math.sin(w)], fa: [15 - 40 * Math.sin(w), 15 + 40 * Math.sin(w)], th: [85 + 38 * Math.sin(w), 85 - 38 * Math.sin(w)], sh: [110 + 25 * Math.sin(w + 1), 110 - 25 * Math.sin(w + 1)] };
+    g += fig(540, hy - Math.abs(Math.sin(w)) * 14, sc, p, { mouth: 0.4 });
+    g += grp(540, 1420, eBack((lt - 3.0) / 0.5), text(0, 0, 'NOT MEDICAL ADVICE', 52, '#9bb0c9'));
+    return g;
+  },
+  s_cta(lt, D) {
+    let g = bg('#2a1d4a', '#120b26', GY, lt);
+    g += headline(['SEND THIS TO', 'YOUR GYM', 'FRIEND'], lt, 230, 92);
+    const bob = Math.sin(lt * 4) * 8;
+    g += phone(540, 920 + bob, 1.0, lt);
+    g += grp(540, 1420, eBack((lt - 2.2) / 0.5), text(0, 0, 'FOLLOW FOR MORE', 72, GOLD) + text(0, 80, 'FITNESS MYTHS, CHECKED', 52, '#fff'));
+    return g;
+  },
 };
 
 /* ---------- captions + overlay ---------- */
