@@ -257,7 +257,147 @@ const SCENES = {
     g += grp(540, 1420, eBack((lt - 2.2) / 0.5), text(0, 0, 'FOLLOW FOR MORE', 72, GOLD) + text(0, 80, 'FITNESS MYTHS, CHECKED', 52, '#fff'));
     return g;
   },
+
+  m_hook(lt, D) {
+    let g = bg('#241c3d', '#110c24', GY, lt);
+    g += headline(['NO MOTIVATION?', 'TRY THIS'], lt, 250, 100);
+    g += rect(80, GY - 270, 560, 150, '#8d5aa3', 40);
+    const p = { torso: -78, hd: -82, ua: [60, 50], fa: [85, 75], th: [3, 0], sh: [95, 92] };
+    g += fig(300, GY - 150, 1.3, p, { mouth: 0.1, look: 1 });
+    g += rect(80, GY - 140, 560, 140, '#7a4b8f', 30);
+    const kb = eBack((lt - 0.8) / 0.6);
+    g += grp(790, 780 + Math.sin(lt * 2.5) * 8, kb, `<ellipse rx="170" ry="110" fill="#fff"/>` + circ(-150, 130, 20, '#fff') + circ(-190, 175, 11, '#fff') + text(0, 25, 'ugh...', 80, '#0b1020', ''));
+    return g;
+  },
+  m_myth(lt, D) {
+    let g = bg('#1f2a44', '#101830', GY, lt);
+    g += headline(['THE 21-DAY', 'MYTH'], lt, 250, 108);
+    for (let i = 0; i < 21; i++) { const col = i % 7, row = Math.floor(i / 7), k = eBack((lt - 0.6 - i * 0.12) / 0.3); g += grp(190 + col * 117, 560 + row * 117, k, rect(-44, -44, 88, 88, GOLD, 16)); }
+    const kx = eBack((lt - 3.6) / 0.5);
+    g += grp(540, 740, kx, line([-330, -170], [330, 170], 30, '#ff3b30') + line([-330, 170], [330, -170], 30, '#ff3b30'), clamp(kx * 2));
+    g += grp(540, 1100, eBack((lt - 4.2) / 0.5), text(0, 0, 'NOT SUPPORTED', 70, GOLD) + text(0, 80, 'BY THE RESEARCH', 56, '#fff'));
+    return g;
+  },
+  m_study(lt, D) {
+    let g = bg('#17324a', '#0b1c2c', GY, lt);
+    g += headline(['ONE STUDY,', '96 PEOPLE'], lt, 250, 104);
+    g += badge(540, 740, 200, '66', 'DAYS', (lt - 3.4) / 0.5);
+    g += grp(540, 1060, eBack((lt - 3.9) / 0.5), text(0, 0, 'MEDIAN TO MAKE A', 56, '#fff') + text(0, 70, 'HABIT AUTOMATIC', 56, GOLD));
+    g += grp(540, 1280, eBack((lt - 8.4) / 0.5), text(0, 0, 'RANGE: 18 TO ~254 DAYS', 54, ICE));
+    g += grp(540, 1360, eBack((lt - 8.9) / 0.5), text(0, 0, '(254 was an estimate)', 38, '#9bb0c9'));
+    return g;
+  },
+  m_miss(lt, D) {
+    let g = bg('#1b2f45', '#0c1a2b', GY, lt);
+    g += headline(['MISS A DAY?', 'RELAX'], lt, 250, 108);
+    for (let i = 0; i < 14; i++) { const col = i % 7, row = Math.floor(i / 7), k = eBack((lt - 0.5 - i * 0.1) / 0.3), x = 190 + col * 117, y = 600 + row * 130;
+      const miss = i === 5; g += grp(x, y, k, rect(-44, -44, 88, 88, miss ? '#3a4660' : GOLD, 16) + (miss ? line([-26, -26], [26, 26], 12, '#ff3b30') + line([-26, 26], [26, -26], 12, '#ff3b30') : '')); }
+    g += grp(540, 960, eBack((lt - 2.2) / 0.5), text(0, 0, "ONE MISSED DAY", 62, '#fff') + text(0, 74, "DIDN'T MATTER MUCH", 62, GOLD));
+    g += grp(540, 1210, eBack((lt - 5.2) / 0.5), text(0, 0, 'BEING VERY', 58, '#fff') + text(0, 70, 'INCONSISTENT DID', 58, '#ff6b5e'));
+    return g;
+  },
+  m_five(lt, D) {
+    let g = bg('#241c3d', '#110c24', GY, lt);
+    g += headline(['SHRINK IT TO', '5 MINUTES'], lt, 250, 100);
+    ['SHOES ON', 'TIMER: 5 MINUTES', 'STOP IF YOU WANT'].forEach((r, i) => {
+      const k = eBack((lt - 1.2 - i * 1.1) / 0.5), y = 640 + i * 190;
+      g += grp(540, y, k, rect(-440, -70, 880, 140, 'rgba(255,255,255,.1)', 30) + circ(-360, 0, 46, GOLD) + `<text x="-360" y="20" font-size="58" font-weight="900" text-anchor="middle" fill="#0b1020">${i + 1}</text><text x="-290" y="18" font-size="50" font-weight="900" fill="#fff">${r}</text>`, clamp(k * 2));
+    });
+    g += text(540, 1330, 'General practice, not from the study', 38, '#ffb4ad');
+    return g;
+  },
+  z_hook(lt, D) {
+    let g = bg('#0f1a3a', '#070d22', GY, lt);
+    g += headline(["CAN'T SLEEP?", 'CHECK YOUR ROOM'], lt, 250, 100);
+    g += circ(800, 640, 90, '#ffe9a8') + circ(840, 620, 80, '#0f1a3a');
+    g += rect(110, GY - 130, 700, 130, '#3a5aa8', 24) + rect(110, GY - 190, 90, 190, '#2b3a67', 12) + rect(130, GY - 170, 180, 50, '#fff', 24);
+    const tr = Math.sin(lt * 3) * 3;
+    g += fig(450, GY - 150 + tr, 1.0, { torso: 183, hd: 183, ua: [160, 165], fa: [180, 180], th: [2, -2], sh: [2, -2] }, { mouth: 0.1, noLegs: false });
+    g += rect(330, GY - 175, 480, 60, '#4a6fc8', 22);
+    g += grp(700, 880 - ((lt * 40) % 80), 1, text(0, 0, 'Z', 70, '#fff', 'opacity=".7"')) + grp(760, 800 - ((lt * 40 + 40) % 80), 1, text(0, 0, 'z', 50, '#fff', 'opacity=".6"'));
+    return g;
+  },
+  z_checks(lt, D) {
+    let g = bg('#0f1a3a', '#070d22', GY, lt);
+    g += headline(['THE 4 BASICS'], lt, 250, 112);
+    const tiles = [['DARK', (x, y) => circ(x, y, 70, '#ffe9a8') + circ(x + 36, y - 14, 62, '#233361')], ['QUIET', (x, y) => rect(x - 50, y - 24, 40, 48, '#fff', 6) + `<polygon points="${x - 10},${y - 24} ${x + 40},${y - 64} ${x + 40},${y + 64} ${x - 10},${y + 24}" fill="#fff"/>` + line([x + 60, y - 40], [x + 110, y + 40], 14, '#ff3b30') + line([x + 110, y - 40], [x + 60, y + 40], 14, '#ff3b30')],
+      ['COOL', (x, y) => rect(x - 18, y - 80, 36, 130, '#fff', 18) + circ(x, y + 62, 36, '#3aa8ff') + rect(x - 8, y - 20 - 40, 16, 90, '#3aa8ff', 8)], ['COMFY', (x, y) => rect(x - 90, y - 10, 180, 60, '#4a6fc8', 18) + rect(x - 90, y - 50, 70, 50, '#fff', 20)]];
+    tiles.forEach((t, i) => {
+      const col = i % 2, row = Math.floor(i / 2), k = eBack((lt - 1.0 - i * 1.3) / 0.5), x = 300 + col * 480, y = 680 + row * 440;
+      g += grp(x, y, k, rect(-210, -170, 420, 360, 'rgba(255,255,255,.1)', 40) + t[1](0, -30) + `<text y="140" font-size="62" font-weight="900" text-anchor="middle" fill="${GOLD}">${t[0]}</text>`, clamp(k * 2));
+    });
+    return g;
+  },
+  z_temp(lt, D) {
+    let g = bg('#0f1a3a', '#070d22', GY, lt);
+    g += headline(['SUGGESTED', 'TEMPERATURE'], lt, 250, 104);
+    const lvl = eOut((lt - 0.8) / 1.6);
+    g += rect(310, 520, 70, 700, '#fff', 35) + circ(345, 1260, 80, '#fff') + circ(345, 1260, 60, WATER) + rect(327, 1220 - 560 * 0.55 * lvl, 36, 40 + 560 * 0.55 * lvl, WATER, 18);
+    g += badge(730, 880, 190, '65-68', '°F', (lt - 2.2) / 0.5);
+    return g;
+  },
+  z_phone(lt, D) {
+    let g = bg('#0f1a3a', '#070d22', GY, lt);
+    g += headline(['SCREENS OUT', 'OF THE BEDROOM'], lt, 250, 100);
+    const ph = (x, y, s) => rect(x - 90 * s, y - 160 * s, 180 * s, 320 * s, '#1b2236', 24 * s, 'stroke="#fff" stroke-width="6"') + rect(x - 70 * s, y - 130 * s, 140 * s, 220 * s, '#2c3e6b', 12 * s);
+    const tv = (x, y) => rect(x - 170, y - 110, 340, 220, '#1b2236', 14, 'stroke="#fff" stroke-width="6"') + rect(x - 150, y - 90, 300, 180, '#2c3e6b', 8) + rect(x - 40, y + 110, 80, 30, '#fff', 8);
+    g += tv(320, 800) + ph(780, 800, 1.2);
+    const kx = eBack((lt - 1.6) / 0.5);
+    g += grp(540, 800, kx, circ(0, 0, 300, 'none', 'stroke="#ff3b30" stroke-width="30"') + line([-212, -212], [212, 212], 30, '#ff3b30'), clamp(kx * 2));
+    g += grp(540, 1230, eBack((lt - 5.2) / 0.5), text(0, 0, 'BED = SLEEP', 80, GOLD) + text(0, 88, 'NOT SCROLLING', 60, '#fff'));
+    return g;
+  },
+  e_hook(lt, D) {
+    let g = bg('#3a2012', '#1a0e08', GY, lt);
+    g += headline(['ALWAYS TIRED?', 'MOVE MORE?'], lt, 250, 104);
+    const p = STAND(); p.ua = [-60, -50]; p.fa = [-120, -110];
+    g += fig(330, GY - 302, 1.35, p, { mouth: 1.6, wide: true });
+    const sh = Math.sin(lt * 40) * 6;
+    g += grp(800 + sh, 820, 1, circ(0, 0, 140, '#fff') + circ(0, 0, 120, '#ffe9a8') + line([0, 0], [0, -80], 10, '#222') + line([0, 0], [60, 20], 10, '#222') + circ(-100, -150, 40, '#ff3b30') + circ(100, -150, 40, '#ff3b30'));
+    g += grp(800, 560, eBack((lt - 0.6) / 0.4), text(0, 0, 'BRRING', 80, '#ff6b5e', `transform="rotate(${f1(Math.sin(lt * 20) * 6)})"`));
+    return g;
+  },
+  e_study(lt, D) {
+    let g = bg('#3a2012', '#1a0e08', GY, lt);
+    g += headline(['70 STUDIES', 'POOLED'], lt, 250, 108);
+    const kc = eOut((lt - 1.0) / 1.2), ka = eOut((lt - 1.8) / 1.6);
+    g += rect(210, GY - 300 * kc, 270, 300 * kc, WATER, 18) + rect(600, GY - 470 * ka, 270, 470 * ka, GOLD, 18);
+    g += text(345, GY + 90, 'LESS ACTIVE', 46, ICE) + text(735, GY + 90, 'EXERCISE', 46, GOLD);
+    g += grp(735, GY - 560, eBack((lt - 3.2) / 0.5), text(0, 0, '↑ ENERGY', 64, '#fff') + text(0, 70, '↓ FATIGUE', 64, GOLD));
+    g += grp(540, GY + 190, eBack((lt - 6.2) / 0.5), text(0, 0, 'SMALL TO MODERATE', 54, '#fff'));
+    g += text(540, GY + 260, 'illustrative, not to scale', 34, '#9bb0c9');
+    return g;
+  },
+  e_regular(lt, D) {
+    let g = bg('#3a2012', '#1a0e08', GY, lt);
+    g += headline(['REGULAR,', 'NOT ONE-OFF'], lt, 250, 108);
+    ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach((d, i) => {
+      const k = eBack((lt - 0.8 - i * 0.2) / 0.3), on = [0, 2, 4].includes(i);
+      g += grp(150 + i * 130, 700, k, rect(-52, -70, 104, 140, on ? GOLD : 'rgba(255,255,255,.12)', 20) + `<text y="-20" font-size="46" font-weight="900" text-anchor="middle" fill="${on ? '#0b1020' : '#fff'}">${d}</text>` + (on ? `<text y="46" font-size="56" font-weight="900" text-anchor="middle" fill="#0b1020">✓</text>` : ''));
+    });
+    g += grp(540, 1000, eBack((lt - 2.6) / 0.5), text(0, 0, 'THE REVIEW LOOKED AT', 50, '#fff') + text(0, 66, 'REGULAR TRAINING', 62, GOLD));
+    return g;
+  },
+  e_doc(lt, D) {
+    let g = bg('#12304f', '#0a1a30', GY, lt);
+    g += headline(['STILL EXHAUSTED?', 'SEE A DOCTOR'], lt, 250, 96);
+    const k = eBack((lt - 0.8) / 0.6), pulse = 1 + Math.sin(lt * 4) * 0.04;
+    g += grp(540, 800, k * pulse, rect(-70, -210, 140, 420, '#ff3b30', 30) + rect(-210, -70, 420, 140, '#ff3b30', 30));
+    g += grp(540, 1250, eBack((lt - 2.8) / 0.5), text(0, 0, 'NOT MEDICAL ADVICE', 56, '#9bb0c9'));
+    return g;
+  },
+  m_cta(lt, D) { return CTA(lt, ['FOLLOW FOR', 'FITNESS MYTHS,', 'CHECKED'], 'SOURCES INCLUDED'); },
+  z_cta(lt, D) { return CTA(lt, ['FOLLOW FOR', 'FITNESS MYTHS,', 'CHECKED'], 'SLEEP TIGHT'); },
+  e_cta(lt, D) { return CTA(lt, ['FOLLOW FOR', 'FITNESS MYTHS,', 'CHECKED'], 'YOUR COUCH WILL SURVIVE'); },
 };
+function CTA(lt, head, sub) {
+  let g = bg('#2a1d4a', '#120b26', GY, lt);
+  g += headline(head, lt, 230, 100);
+  const k = eBack((lt - 0.8) / 0.6), pulse = 1 + Math.sin(lt * 5) * 0.04;
+  g += grp(540, 960, k * pulse, rect(-300, -90, 600, 180, '#ff2d55', 90) + `<text y="26" font-size="84" font-weight="900" text-anchor="middle" fill="#fff">FOLLOW</text>`);
+  g += grp(540, 1260, eBack((lt - 1.6) / 0.5), text(0, 0, sub, 56, GOLD));
+  return g;
+}
 
 /* ---------- captions + overlay ---------- */
 function captions(t) {
