@@ -1,0 +1,209 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#0b1020}
+svg{display:block;font-family:'Inter','DejaVu Sans',sans-serif}
+</style>
+<body><svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const TL = window.TIMELINE;           // injected: {total, scenes:[{id,start,end}], chunks:[{start,end,words:[{w,k}]}], sources:{id:text}}
+const GOLD = '#ffd23f', ORANGE = '#ff7a3d', NAVY = '#2b3a67', SKIN = '#e8b48a', ICE = '#9fe3ff', WATER = '#3aa8ff';
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eOut = k => 1 - Math.pow(1 - clamp(k), 3);
+const eBack = k => { k = clamp(k); const c = 1.70158; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const V = (a, l) => [Math.cos(a * Math.PI / 180) * l, Math.sin(a * Math.PI / 180) * l];
+const P = (p, q) => [p[0] + q[0], p[1] + q[1]];
+const f1 = n => n.toFixed(1);
+
+function line(a, b, w, c, op = 1) { return `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${c}" stroke-width="${f1(w)}" stroke-linecap="round" opacity="${op}"/>`; }
+function circ(x, y, r, fill, extra = '') { return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${fill}" ${extra}/>`; }
+function rect(x, y, w, h, fill, r = 0, extra = '') { return `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0, w))}" height="${f1(Math.max(0, h))}" rx="${r}" fill="${fill}" ${extra}/>`; }
+function text(x, y, s, size, fill, extra = '') { const sw = (fill === '#0b1020' || fill === '#d92d20') ? 0 : size * 0.12; return `<text x="${f1(x)}" y="${f1(y)}" font-size="${size}" font-weight="900" fill="${fill}" text-anchor="middle" stroke="#0b1020" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" ${extra}>${s}</text>`; }
+function grp(tx, ty, sc, inner, op = 1) { return `<g transform="translate(${f1(tx)} ${f1(ty)}) scale(${sc.toFixed(3)})" opacity="${op}">${inner}</g>`; }
+
+/* ---------- character ---------- */
+function fig(hx, hy, s, p, o = {}) {
+  const sho = P([hx, hy], V(p.torso, 150 * s)), neck = P(sho, V(p.torso, 16 * s)), hd = P(neck, V(p.hd, 34 * s));
+  const arm = i => { const e = P(sho, V(p.ua[i], 80 * s)); const w = P(e, V(p.fa[i], 75 * s)); return [e, w]; };
+  const leg = i => { const k = P([hx, hy], V(p.th[i], 112 * s)); const a = P(k, V(p.sh[i], 112 * s)); return [k, a]; };
+  let g = '';
+  const [e1, w1] = arm(0), [k1, a1] = leg(0), [e0, w0] = arm(1), [k0, a0] = leg(1);
+  const drawLeg = (k, a, dark) => line([hx, hy], k, 28 * s, dark ? '#1f2a52' : NAVY) + line(k, a, 26 * s, dark ? '#1f2a52' : NAVY) + `<ellipse cx="${f1(a[0] + 12 * s)}" cy="${f1(a[1] + 6 * s)}" rx="${f1(24 * s)}" ry="${f1(12 * s)}" fill="${dark ? '#bbb' : '#f2f2f2'}"/>`;
+  const drawArm = (e, w, dark) => line(sho, e, 22 * s, dark ? '#d9602c' : ORANGE) + line(e, w, 18 * s, dark ? '#c99a74' : SKIN) + circ(w[0], w[1], 10 * s, dark ? '#c99a74' : SKIN);
+  if (!o.noLegs) g += drawLeg(k1, a1, true);
+  g += drawArm(e1, w1, true);
+  g += line([hx, hy], sho, 56 * s, ORANGE);
+  if (!o.noLegs) g += drawLeg(k0, a0, false);
+  g += drawArm(e0, w0, false);
+  if (o.db) { const w = o.db === 1 ? w0 : w1; g += line(P(w, [-26 * s, 0]), P(w, [26 * s, 0]), 8 * s, '#999') + rect(w[0] - 40 * s, w[1] - 16 * s, 18 * s, 32 * s, '#444', 4) + rect(w[0] + 22 * s, w[1] - 16 * s, 18 * s, 32 * s, '#444', 4); }
+  g += circ(hd[0], hd[1], 36 * s, '#1a1a22');
+  const look = o.look || 1, ew = o.wide ? 1.35 : 1;
+  g += circ(hd[0] + 4 * s, hd[1] - 4 * s, 11 * s * ew, '#fff') + circ(hd[0] + 20 * s, hd[1] - 4 * s, 11 * s * ew, '#fff');
+  g += circ(hd[0] + (4 + 3 * look) * s, hd[1] - 4 * s, 5 * s, '#111') + circ(hd[0] + (20 + 3 * look) * s, hd[1] - 4 * s, 5 * s, '#111');
+  if (o.mouth) g += `<ellipse cx="${f1(hd[0] + 16 * s)}" cy="${f1(hd[1] + 17 * s)}" rx="${f1(8 * s)}" ry="${f1(o.mouth * 7 * s)}" fill="#fff"/>`;
+  return g;
+}
+const STAND = () => ({ torso: -90, hd: -90, ua: [95, 85], fa: [95, 85], th: [93, 87], sh: [90, 90] });
+
+/* ---------- props ---------- */
+function tub(x, y, w, h, t, op = 1) {
+  let g = rect(x, y, w, h, '#cfe9ff', 40);
+  g += rect(x + 14, y + 18, w - 28, h - 30, WATER, 30, 'opacity=".9"');
+  for (let i = 0; i < 7; i++) { const cx = x + 60 + (i * (w - 120)) / 6 + Math.sin(t * 2 + i) * 6, cy = y + 40 + Math.sin(t * 2.6 + i * 1.7) * 7 + (i % 2) * 22; g += `<rect x="${f1(cx - 22)}" y="${f1(cy - 22)}" width="44" height="44" rx="9" fill="${ICE}" opacity=".85" transform="rotate(${f1(Math.sin(t + i) * 12)} ${f1(cx)} ${f1(cy)})"/>`; }
+  return `<g opacity="${op}">${g}</g>`;
+}
+function bike(cx, gy, s, t) {
+  let g = circ(cx - 110 * s, gy - 60 * s, 60 * s, 'none', `stroke="#ddd" stroke-width="${8 * s}"`) + circ(cx + 120 * s, gy - 60 * s, 60 * s, 'none', `stroke="#ddd" stroke-width="${8 * s}"`);
+  g += line([cx - 110 * s, gy - 60 * s], [cx, gy - 200 * s], 8 * s, '#bbb') + line([cx, gy - 200 * s], [cx + 120 * s, gy - 60 * s], 8 * s, '#bbb') + line([cx + 100 * s, gy - 120 * s], [cx + 100 * s, gy - 230 * s], 8 * s, '#bbb') + line([cx - 40 * s, gy - 215 * s], [cx - 40 * s, gy - 190 * s], 8 * s, '#bbb');
+  return g;
+}
+function phone(cx, cy, s, t) {
+  let g = rect(cx - 150 * s, cy - 260 * s, 300 * s, 520 * s, '#1b2236', 36 * s, `stroke="#fff" stroke-width="${6 * s}"`);
+  g += rect(cx - 120 * s, cy - 220 * s, 240 * s, 300 * s, '#2c3e6b', 18 * s);
+  g += rect(cx - 90 * s, cy + 120 * s, 180 * s, 60 * s, '#2f7bff', 30 * s);
+  g += `<text x="${f1(cx)}" y="${f1(cy + 162 * s)}" font-size="${34 * s}" font-weight="900" fill="#fff" text-anchor="middle">SEND</text>`;
+  return g;
+}
+function badge(x, y, r, label, sub, k) { const s = eBack(k); return grp(x, y, s, circ(0, 0, r, GOLD) + `<text y="${-r * 0.05}" font-size="${r * 0.62}" font-weight="900" text-anchor="middle" fill="#0b1020">${label}</text><text y="${r * 0.4}" font-size="${r * 0.3}" font-weight="900" text-anchor="middle" fill="#0b1020">${sub}</text>`); }
+function headline(lines, lt, y = 250, size = 96, color = '#fff') { return lines.map((s, i) => { const k = eBack((lt - i * 0.12) / 0.45); return grp(540, y + i * (size + 8), k, text(0, 0, s, size, i === lines.length - 1 && lines.length > 1 ? GOLD : color), clamp(k * 2)); }).join(''); }
+
+/* ---------- backgrounds ---------- */
+function bg(c1, c2, floorY, t) {
+  let g = `<defs><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`;
+  g += rect(-1500, -1500, 4080, 5000, 'url(#bgg)');
+  for (let i = 0; i < 14; i++) g += circ((i * 211) % 1080, 140 + ((i * 337) % 1000) + Math.sin(t + i) * 8, 3 + (i % 3), '#fff', 'opacity=".25"');
+  g += rect(-1500, floorY, 4080, 3000, 'rgba(0,0,0,.28)');
+  g += rect(-1500, floorY, 4080, 6, 'rgba(255,255,255,.18)');
+  return g;
+}
+/* ---------- WIDE (1920x1080) ---------- */
+const W = 1920, H = 1080;
+function wbg(c1, c2, t) {
+  let g = `<defs><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>` + rect(0, 0, W, H, 'url(#bgg)');
+  for (let i = 0; i < 18; i++) g += circ((i * 211) % W, 80 + ((i * 337) % 800) + Math.sin(t + i) * 8, 3 + (i % 3), '#fff', 'opacity=".2"');
+  return g + rect(0, 800, W, 280, 'rgba(0,0,0,.28)');
+}
+function title(s, lt, size = 92) { return grp(W / 2, 150, eBack(lt / 0.45), text(0, 0, s, size, '#fff')); }
+function card(x, y, w, h, lines, k) {
+  const s = eBack(k); let g = rect(-w / 2, -h / 2, w, h, '#f5f1e6', 18, 'stroke="#fff" stroke-width="6"');
+  lines.forEach((l, i) => g += `<text x="0" y="${-h / 2 + 70 + i * 62}" font-size="${i ? 40 : 46}" font-weight="${i ? 700 : 900}" text-anchor="middle" fill="#0b1020">${l}</text>`);
+  return grp(x, y, s, g, clamp(k * 3));
+}
+function shaker(x, y, s, t, fill = '#2f7bff') { return grp(x, y, s, rect(-40, -80, 80, 130, fill, 14, 'stroke="#fff" stroke-width="6"') + rect(-46, -104, 92, 28, '#ddd', 8) + rect(-18, -132, 36, 30, '#999', 6) + text(0, 20, 'PRO', 28, '#fff')); }
+function clock(x, y, r, tsec, danger) {
+  const a = (tsec / 60) * 2 * Math.PI - Math.PI / 2;
+  return circ(x, y, r, '#fff', `stroke="${danger ? '#ff3b30' : '#2b3a67'}" stroke-width="14"`) + line([x, y], [x + Math.cos(a) * r * 0.75, y + Math.sin(a) * r * 0.75], 10, '#0b1020') + circ(x, y, 12, '#0b1020');
+}
+function bar(x, base, w, h, color, label, val) { return rect(x - w / 2, base - h, w, h, color, 10) + text(x, base + 56, label, 38, '#fff') + (val ? text(x, base - h - 22, val, 48, GOLD) : ''); }
+function bullets(items, lt, y0 = 300) { return items.map((s, i) => { const k = eBack((lt - 0.4 - i * 0.7) / 0.5); return grp(W / 2, y0 + i * 150, k, rect(-640, -64, 1280, 110, 'rgba(255,255,255,.12)', 24) + `<text x="0" y="14" font-size="52" font-weight="800" fill="#fff" text-anchor="middle">${s}</text>`, clamp(k * 3)); }).join(''); }
+const runner = (x, y, s, t, db) => { const w = t * 9; return fig(x, y, s, { torso: -75, hd: -80, ua: [30 + 40 * Math.sin(w), 30 - 40 * Math.sin(w)], fa: [10, 10], th: [70 + 35 * Math.sin(w), 70 - 35 * Math.sin(w)], sh: [100 - 35 * Math.sin(w + 1.2), 100 + 35 * Math.sin(w + 1.2)] }, { mouth: 0.6, wide: true, db }); };
+const lifter = (x, y, s, t) => fig(x, y, s, (() => { const p = STAND(); p.ua = [96, 96]; p.fa = [96, 90 - 130 * (0.5 - 0.5 * Math.cos(t * 3.5))]; return p; })(), { db: 2, mouth: 0.4 });
+const cnt = (k, n) => Math.round(n * eOut(k)).toLocaleString('en-US');
+
+const SCENES = {
+  hook(lt, D) {
+    let g = wbg('#1f2a44', '#101830', lt) + title('PROTEIN WITHIN 30 MINUTES?', lt, 84);
+    const k = clamp(lt / 6);
+    g += runner(250 + k * 800, 760, 1.6, lt, 2);
+    g += shaker(1300 + Math.sin(lt * 6) * 4, 700, 1.6, lt) + grp(1500, 520, 1, clock(0, 0, 130, 60 - k * 60, true));
+    g += grp(1500, 520, 1, text(0, 210, `00:${String(Math.max(0, Math.round(30 - k * 30))).padStart(2, '0')}`, 64, '#ff3b30'));
+    return g;
+  },
+  window(lt, D) {
+    let g = wbg('#241a3c', '#120d24', lt) + title('THE "ANABOLIC WINDOW"', lt);
+    const closing = clamp((lt - 1.2) / 4);
+    g += rect(560, 260, 800, 520, '#7bd0ff', 12, 'stroke="#fff" stroke-width="12"');
+    g += rect(560, 260, 800, 520 * closing, '#3a2c66', 12);
+    g += text(960, 560, closing > 0.9 ? 'CLOSED' : 'OPEN', 120, closing > 0.9 ? '#ff3b30' : '#fff');
+    g += lifter(300, 700, 1.4, lt) + shaker(1560, 700, 1.5, lt);
+    return g;
+  },
+  study1(lt, D) {
+    let g = wbg('#14293f', '#0a1626', lt) + title('2013 META-ANALYSIS', lt);
+    g += card(960, 470, 1300, 330, ['Schoenfeld, Aragon & Krieger · 2013', 'Effect of protein timing on strength and hypertrophy', 'Randomized trials only, quality-screened'], (lt - 0.5) / 0.6);
+    g += grp(560, 770, eBack((lt - 3) / 0.5), badge(0, 0, 90, cnt((lt - 3) / 1.2, 20), 'STRENGTH', 1)) + grp(1360, 770, eBack((lt - 4.5) / 0.5), badge(0, 0, 90, cnt((lt - 4.5) / 1.2, 23), 'GROWTH', 1));
+    g += text(960, 790, 'STUDIES', 40, '#b9c9de');
+    return g;
+  },
+  adjusted(lt, D) {
+    let g = wbg('#17324a', '#0b1c2c', lt) + title('RAW vs ADJUSTED', lt);
+    const k = eOut((lt - 1) / 1), k2 = eOut((lt - 6) / 1.5);
+    g += bar(620, 760, 220, 300 * k * (1 - 0.0), '#5bd18a', 'RAW POOL', 'small bump');
+    g += bar(1300, 760, 220, 300 * k * (1 - k2) + 6, '#ff7a3d', 'ADJUSTED', k2 > 0.8 ? 'not significant' : '');
+    g += rect(380, 758, 1160, 6, '#fff');
+    return g;
+  },
+  predictor(lt, D) {
+    let g = wbg('#20304a', '#0e1626', lt) + title('WHAT EXPLAINED THE RESULTS', lt, 80);
+    g += grp(700, 560, eBack((lt - 0.8) / 0.6), rect(-300, -150, 600, 300, GOLD, 30) + text(0, -10, 'TOTAL', 90, '#0b1020') + text(0, 90, 'PROTEIN', 90, '#0b1020'));
+    g += grp(1400, 600, eBack((lt - 2.8) / 0.6), rect(-230, -100, 460, 200, 'rgba(255,255,255,.14)', 30) + text(0, 24, 'timing', 80, '#8ea0bd'));
+    g += text(1050, 590, '>', 110, '#fff', 'opacity=".9"');
+    return g;
+  },
+  morton(lt, D) {
+    let g = wbg('#14293f', '#0a1626', lt) + title('2018 REVIEW', lt);
+    g += card(960, 450, 1300, 310, ['Morton et al. · 2018 · Br J Sports Med', 'Protein supplementation and resistance training', 'Strength and lean mass both increased'], (lt - 0.5) / 0.6);
+    g += grp(560, 770, 1, badge(0, 0, 100, cnt((lt - 2.5) / 1.5, 49), 'STUDIES', clamp((lt - 2.5) / 0.4)) ) + grp(1360, 770, 1, badge(0, 0, 100, cnt((lt - 4.5) / 1.5, 1863), 'PEOPLE', clamp((lt - 4.5) / 0.4)));
+    return g;
+  },
+  plateau(lt, D) {
+    let g = wbg('#1b2f45', '#0c1a2b', lt) + title('MORE PROTEIN, MORE GAINS?', lt, 84);
+    const k = clamp((lt - 0.6) / 4);
+    let pts = []; for (let i = 0; i <= 60; i++) { const x = i / 60; if (x > k) break; const y = x < 0.55 ? Math.pow(x / 0.55, 0.7) : 1 + (x - 0.55) * 0.04; pts.push([420 + x * 1080, 760 - y * 380]); }
+    g += rect(420, 380, 6, 380, '#fff') + rect(420, 760, 1080, 6, '#fff');
+    if (pts.length > 1) g += `<polyline points="${pts.map(p => p.map(f1).join(',')).join(' ')}" fill="none" stroke="${GOLD}" stroke-width="14" stroke-linecap="round"/>`;
+    const kk = eBack((lt - 3) / 0.5);
+    g += grp(420 + 0.55 * 1080, 380, kk, circ(0, 0, 26, '#ff3b30', 'stroke="#fff" stroke-width="6"') + text(0, -50, '≈1.6 g/kg/day', 54, '#fff'));
+    g += text(960, 820, 'protein per day  →', 36, '#b9c9de');
+    return g;
+  },
+  math(lt, D) {
+    let g = wbg('#20304a', '#0e1626', lt) + title('1.6 g PER KILO, IN REAL LIFE', lt, 80);
+    const rows = [['70 kg', '≈ 112 g'], ['80 kg', '≈ 128 g'], ['90 kg', '≈ 144 g']];
+    rows.forEach((r, i) => { const k = eBack((lt - 1.2 - i * 1.6) / 0.5); g += grp(960, 380 + i * 150, k, rect(-520, -62, 1040, 116, 'rgba(255,255,255,.12)', 24) + `<text x="-300" y="16" font-size="60" font-weight="900" fill="#fff" text-anchor="middle">${r[0]}</text><text x="260" y="16" font-size="64" font-weight="900" fill="${GOLD}" text-anchor="middle">${r[1]}</text>`, clamp(k * 3)); });
+    g += grp(960, 860, eBack((lt - 8) / 0.5), text(0, 0, '≈ 0.73 g per lb', 60, ICE));
+    return g;
+  },
+  peerj(lt, D) {
+    let g = wbg('#241a3c', '#120d24', lt) + title('BEFORE vs AFTER TRAINING', lt, 84);
+    g += text(520, 290, 'BEFORE', 70, '#fff') + shaker(520, 650, 1.9, lt) + text(1400, 290, 'AFTER', 70, '#fff') + shaker(1400, 650, 1.9, lt, '#ff7a3d');
+    g += grp(960, 560, eBack((lt - 2.5) / 0.5), text(0, 40, '≈', 220, GOLD));
+    g += grp(960, 820, eBack((lt - 5) / 0.5), text(0, 0, 'SIMILAR EFFECTS (same dose)', 62, ICE));
+    return g;
+  },
+  caveats(lt, D) { return wbg('#17324a', '#0b1c2c', lt) + title('THE FINE PRINT', lt) + bullets(['These are averages, not guarantees', 'Age and training experience matter', 'General info, not medical advice'], lt); },
+  practical(lt, D) { return wbg('#14342f', '#0a1c1a', lt) + title('WHAT TO ACTUALLY DO', lt) + bullets(['1. Hit your daily protein number', '2. Eat it when it fits your day', '3. The shake is fine, just not magic'], lt); },
+  verdict(lt, D) {
+    let g = wbg('#1f2a44', '#101830', lt) + title('VERDICT', lt, 110);
+    g += grp(960, 520, eBack((lt - 0.8) / 0.6), rect(-560, -130, 1120, 260, '#5bd18a', 40) + text(0, 30, 'MOSTLY A MYTH', 130, '#0b1020'));
+    g += lifter(340, 900, 1.2, lt * 0.3) + shaker(1560, 840, 1.4, lt);
+    return g;
+  },
+  cta(lt, D) {
+    let g = wbg('#12304f', '#0a1a30', lt) + title('STRONGER DAILY', lt, 120);
+    g += grp(960, 500, eBack((lt - 0.4) / 0.5) * (1 + Math.sin(lt * 5) * 0.04), rect(-340, -100, 680, 200, '#ff2d55', 100) + `<text y="28" font-size="96" font-weight="900" text-anchor="middle" fill="#fff">SUBSCRIBE</text>`);
+    g += grp(960, 760, eBack((lt - 1.4) / 0.5), text(0, 0, 'fitness myths, checked', 70, GOLD));
+    return g;
+  },
+};
+
+function captions(t) {
+  const c = TL.chunks.find(c => t >= c.start && t < c.end); if (!c) return '';
+  const len = c.words.map(w => w.w).join(' ').length, size = Math.min(78, 1700 / (len * 0.6)), k = eBack((t - c.start) / 0.18);
+  const tsp = c.words.map(w => `<tspan fill="${w.k ? GOLD : '#fff'}">${w.w} </tspan>`).join('');
+  return `<g transform="translate(960 940) scale(${(0.9 + 0.1 * clamp(k)).toFixed(3)})"><text font-size="${size.toFixed(1)}" font-weight="900" text-anchor="middle" stroke="#0b1020" stroke-width="${(size * 0.16).toFixed(1)}" paint-order="stroke" stroke-linejoin="round">${tsp}</text></g>`;
+}
+function overlay(sc, lt) {
+  let g = `<text x="40" y="50" font-size="28" font-weight="800" letter-spacing="6" fill="rgba(255,255,255,.55)">STRONGER DAILY</text>`;
+  const src = TL.sources[sc.id];
+  if (src) g += `<text x="960" y="1012" font-size="30" font-weight="700" fill="#b9c9de" text-anchor="middle" stroke="#0b1020" stroke-width="5" paint-order="stroke">Source: ${src}</text>`;
+  return g + rect(0, 1068, W * clamp(sc.gt / TL.total), 12, GOLD);
+}
+let CURSC = null;
+window.frame = function (t) {
+  const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
+  sc.gt = t; CURSC = sc;
+  document.getElementById('s').innerHTML = SCENES[sc.id](t - sc.start, sc.end - sc.start) + overlay(sc, t - sc.start) + captions(t);
+};
+</script></body>

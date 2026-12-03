@@ -8,10 +8,10 @@ const fs = require('fs'), path = require('path');
   const si = rest.indexOf('--stills'); const stills = si >= 0 ? rest[si + 1].split(',').map(Number) : null;
   const dir = rest.indexOf('--dir') >= 0 ? rest[rest.indexOf('--dir') + 1] : '.';
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: +(process.env.VW||1080), height: +(process.env.VH||1920) }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('PAGEERR', e.message));
   await page.addInitScript(tl => { window.TIMELINE = tl; }, TL);
-  await page.goto('file://' + path.resolve(__dirname, 'engine.html'));
+  await page.goto('file://' + path.resolve(__dirname, process.env.ENGINE||'engine.html'));
   if (stills) { for (const t of stills) { await page.evaluate(t => window.frame(t), t); await page.screenshot({ path: `${dir}/still_${t}.png` }); } await browser.close(); return; }
   const fps = 30, n = Math.ceil(TL.total * fps);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-i', audio,
