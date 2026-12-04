@@ -488,7 +488,7 @@ let CURSC = null;
 const L = i => CURSC.lines[i] - CURSC.start;
 window.frame = function (t) {
   const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
-  const lt = t - sc.start;
+  const lt = t - sc.start + (sc === TL.scenes[0] ? 0.7 : 0); // pre-roll: first frame must already show the hook
   sc.gt = t;
   CURSC = sc;
   const S = 0.78, A = 150;

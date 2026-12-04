@@ -206,6 +206,6 @@ window.frame = function (t) {
   const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
   sc.gt = t; CURSC = sc;
   const bgc = rect(0, 0, 1080, 1920, '#0b1020');
-  document.getElementById('s').innerHTML = bgc + `<g transform="translate(-36 400) scale(0.6)">` + SCENES[sc.id](t - sc.start, sc.end - sc.start) + '</g>' + overlay(sc, t - sc.start) + captions(t);
+  document.getElementById('s').innerHTML = bgc + `<g transform="translate(-36 400) scale(0.6)">` + SCENES[sc.id](t - sc.start + (sc === TL.scenes[0] ? 0.7 : 0), sc.end - sc.start) + '</g>' + overlay(sc, t - sc.start) + captions(t);
 };
 </script></body>

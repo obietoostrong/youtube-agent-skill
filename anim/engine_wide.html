@@ -204,6 +204,6 @@ let CURSC = null;
 window.frame = function (t) {
   const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
   sc.gt = t; CURSC = sc;
-  document.getElementById('s').innerHTML = SCENES[sc.id](t - sc.start, sc.end - sc.start) + overlay(sc, t - sc.start) + captions(t);
+  document.getElementById('s').innerHTML = SCENES[sc.id](t - sc.start + (sc === TL.scenes[0] ? 0.7 : 0), sc.end - sc.start) + overlay(sc, t - sc.start) + captions(t);
 };
 </script></body>
