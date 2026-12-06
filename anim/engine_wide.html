@@ -102,6 +102,30 @@ const lifter = (x, y, s, t) => fig(x, y, s, (() => { const p = STAND(); p.ua = [
 const cnt = (k, n) => Math.round(n * eOut(k)).toLocaleString('en-US');
 
 const SCENES = {
+  cr_hook(lt, D) {
+    let g = wbg('#1f2a44', '#101830', lt) + title('LOAD CREATINE?', lt, 110);
+    const k = eBack((lt - 0.2) / 0.6);
+    g += grp(960, 560, k, rect(-190, -230, 380, 460, '#e9eef7', 40, 'stroke="#fff" stroke-width="10"') + rect(-210, -270, 420, 70, '#2f7bff', 24) + text(0, 30, 'CREATINE', 78, '#0b1020')+ text(0, 130, 'MONOHYDRATE', 40, '#2f7bff'));
+    g += grp(1500, 600, eBack((lt - 1.4) / 0.5), text(0, 0, '?', 380, GOLD));
+    g += lifter(330, 880, 1.2, lt);
+    return g;
+  },
+  cr_race(lt, D) {
+    let g = wbg('#14293f', '#0a1626', lt) + title('THE SAME FINISH LINE', lt, 92);
+    const p = clamp((lt - 0.4) / Math.max(1, D - 1.6)), day = p * 28, a = clamp(day / 7), b = clamp(day / 28);
+    const X = 300, Wd = 1320, finish = X + Wd;
+    g += rect(finish - 3, 250, 6, 520, '#fff') + text(finish, 235, 'SATURATED', 40, '#b9c9de');
+    g += text(X + 200, 340, 'LOADING  ~20 g/day', 46, '#fff') + rect(X, 365, Wd, 70, 'rgba(255,255,255,.12)', 20) + rect(X, 365, Wd * a, 70, '#ff7a3d', 20);
+    g += text(X + 230, 600, 'STEADY  3-5 g/day', 46, '#fff') + rect(X, 625, Wd, 70, 'rgba(255,255,255,.12)', 20) + rect(X, 625, Wd * b, 70, '#5bd18a', 20);
+    g += text(960, 840, 'DAY ' + Math.round(day), 80, GOLD);
+    return g;
+  },
+  cr_verdict(lt, D) {
+    let g = wbg('#241a3c', '#120d24', lt) + title('VERDICT', lt, 110);
+    g += grp(960, 520, eBack((lt - 0.6) / 0.6), rect(-640, -150, 1280, 300, '#5bd18a', 40) + text(0, -10, 'LOADING = FASTER', 100, '#0b1020') + text(0, 100, 'NOT REQUIRED', 100, '#0b1020'));
+    g += lifter(330, 900, 1.2, lt * 0.3);
+    return g;
+  },
   hook(lt, D) {
     let g = wbg('#1f2a44', '#101830', lt) + title('PROTEIN WITHIN 30 MINUTES?', lt, 84);
     const k = clamp(lt / 6);
