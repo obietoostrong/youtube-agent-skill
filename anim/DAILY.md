@@ -16,7 +16,7 @@ Goal: one new vertical Short per day for Stronger Daily (YouTube @strongerdaily9
 - Target 15-22 seconds total, not 30-36.
 
 ## COVERED
-stretching before workouts, cold plunge after lifting, no motivation habits, can't sleep room, always tired exercise, protein timing (long + 3 Shorts), creatine loading, muscle soreness.
+stretching before workouts, cold plunge after lifting, no motivation habits, can't sleep room, always tired exercise, protein timing (long + 3 Shorts), creatine loading, muscle soreness, how many sets per week for growth.
 
 ## BACKLOG
-creatine and hair loss, does lifting stunt growth, does muscle turn to fat, how many sets per week for growth, rest between sets, is cardio killing gains, morning vs evening training, do you need to train to failure, walking steps and health, does fasted cardio burn more fat, do BCAAs matter if you eat enough protein, how long to see results, does sweating mean fat loss, are cheat days useful, does age stop muscle building.
+creatine and hair loss, does lifting stunt growth, does muscle turn to fat, rest between sets, is cardio killing gains, morning vs evening training, do you need to train to failure, walking steps and health, does fasted cardio burn more fat, do BCAAs matter if you eat enough protein, how long to see results, does sweating mean fat loss, are cheat days useful, does age stop muscle building.
