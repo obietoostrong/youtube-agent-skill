@@ -37,7 +37,7 @@ for si, sc in enumerate(mod.SCENES):
         for g, w in zip(groups, wt):
             dur = sp * w / tot; chunks.append(dict(start=c0, end=c0 + dur, words=g)); c0 += dur
         t0 += d
-    scenes.append(dict(id=sc["id"], start=start, end=t0, lines=lstarts))
+    scenes.append(dict(id=sc["id"], start=start, end=t0, lines=lstarts, data=sc.get("data", {})))
 tl = dict(total=t0, scenes=scenes, chunks=chunks, sources=getattr(mod, "SOURCES", {}))
 json.dump(tl, open(OUT + "/timeline.json", "w"))
 # merged audio

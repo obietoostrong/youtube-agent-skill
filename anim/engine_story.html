@@ -102,6 +102,24 @@ const lifter = (x, y, s, t) => fig(x, y, s, (() => { const p = STAND(); p.ua = [
 const cnt = (k, n) => Math.round(n * eOut(k)).toLocaleString('en-US');
 
 const SCENES = {
+  g_title(lt, D) {
+    const d = CURSC.data; let g = wbg(d.c1 || '#1f2a44', d.c2 || '#101830', lt) + title(d.title || '', lt, d.size || 96);
+    g += grp(960, 540, eBack((lt - 0.3) / 0.6) * (1 + Math.sin(lt * 4) * 0.03), text(0, 120, d.big || '?', d.bigsize || 420, d.bigcolor || GOLD));
+    g += (d.lifter === false ? '' : lifter(300, 900, 1.2, lt));
+    return g;
+  },
+  g_card(lt, D) {
+    const d = CURSC.data; let g = wbg('#14293f', '#0a1626', lt) + title(d.title || '', lt);
+    g += card(960, 440, 1400, 330, d.cite || [], (lt - 0.5) / 0.6);
+    (d.stats || []).forEach((s, i) => { const x = 960 + (i - (d.stats.length - 1) / 2) * 460; g += grp(x, 800, 1, badge(0, 0, 100, s[0], s[1], clamp((lt - 2.2 - i * 1.2) / 0.4))); });
+    return g;
+  },
+  g_bullets(lt, D) { const d = CURSC.data; return wbg(d.c1 || '#17324a', d.c2 || '#0b1c2c', lt) + title(d.title || '', lt) + bullets(d.items || [], lt); },
+  g_verdict(lt, D) {
+    const d = CURSC.data; let g = wbg('#241a3c', '#120d24', lt) + title(d.title || 'VERDICT', lt, 110);
+    const ls = d.stamp || []; g += grp(960, 520, eBack((lt - 0.6) / 0.6), rect(-660, -150, 1320, 300, d.color || '#5bd18a', 40) + ls.map((l, i) => text(0, ls.length > 1 ? -10 + i * 110 : 30, l, 100, '#0b1020')).join(''));
+    return g + lifter(330, 900, 1.2, lt * 0.3);
+  },
   cr_hook(lt, D) {
     let g = wbg('#1f2a44', '#101830', lt) + title('LOAD CREATINE?', lt, 110);
     const k = eBack((lt - 0.2) / 0.6);
