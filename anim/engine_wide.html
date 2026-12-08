@@ -105,7 +105,7 @@ const SCENES = {
   g_title(lt, D) {
     const d = CURSC.data; let g = wbg(d.c1 || '#1f2a44', d.c2 || '#101830', lt) + title(d.title || '', lt, d.size || 96);
     g += grp(960, 540, eBack((lt - 0.3) / 0.6) * (1 + Math.sin(lt * 4) * 0.03), text(0, 120, d.big || '?', d.bigsize || 420, d.bigcolor || GOLD));
-    g += (d.lifter === false ? '' : lifter(300, 900, 1.2, lt));
+    g += (d.lifter === false ? '' : lifter(120, 930, 1.1, lt));
     return g;
   },
   g_card(lt, D) {
