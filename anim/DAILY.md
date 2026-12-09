@@ -7,7 +7,8 @@ Goal: one new vertical Short per day for Stronger Daily (YouTube @strongerdaily9
 2. Write `anim/script_dYYYYMMDD.py` like `script_d1.py`: SCENES list, each `dict(id=..., data=..., lines=[...])`. Use only these generic scene ids: `g_title` (data: title,size,big,bigsize,bigcolor), `g_card` (data: title,cite[3 lines],stats[[number,label]]), `g_bullets` (data: title,items[3]), `g_verdict` (data: title,stamp[1-2 lines],color), and end on the verdict (no separate cta scene). The first line must be the hook, a claim or question that is on screen from frame 0. `*word*` marks gold keywords. Add SOURCES keyed by scene id. Include "not medical advice" once.
 3. Render: `cd anim && VW=1080 VH=1920 ENGINE=engine_short.html /opt/kokoro/v/bin/python build_anim.py script_dYYYYMMDD OUT_DIR [stills 3,8,14,20]`. First run with stills and LOOK at them (Read the PNGs) before the full render. Fix overlaps. If /opt/kokoro is missing the setup script did not run: say so.
 4. Deliver with SendUserFile (the mp4), then in the final message give: title, YouTube description (with source link and 3-4 hashtags), TikTok caption (3-5 hashtags), and the best post times in US Eastern (YouTube ~5 PM, TikTok ~8 PM). State what you verified and what you could not.
-5. Git pushes are blocked for scheduled sessions (403). Do not retry them.
+5. Also paste the full script file (script_d....py) in your final message so it can be recovered; the container is lost afterwards.
+6. Git pushes are blocked for scheduled sessions (403). Do not retry them.
 
 ## Retention lessons (from the protein Short, YouTube Studio, Dec 7)
 - Viewers held ~100% for the first ~6 s (the on-screen hook works), then dropped when the line explaining the study began, and fell again right when the standalone CTA scene started (~0:21 of 26 s).
@@ -18,5 +19,10 @@ Goal: one new vertical Short per day for Stronger Daily (YouTube @strongerdaily9
 ## COVERED
 stretching before workouts, cold plunge after lifting, no motivation habits, can't sleep room, always tired exercise, protein timing (long + 3 Shorts), creatine loading, muscle soreness, how many sets per week for growth, training to failure.
 
-## BACKLOG
-creatine and hair loss, does lifting stunt growth, does muscle turn to fat, rest between sets, is cardio killing gains, morning vs evening training, do you need to train to failure, walking steps and health, does fasted cardio burn more fat, do BCAAs matter if you eat enough protein, how long to see results, does sweating mean fat loss, are cheat days useful, does age stop muscle building.
+## Topic rules (set Dec 9 after views fell on gym-jargon topics)
+- Pick BROAD topics a casual viewer feels personally: sleep, soreness, steps, weight loss, coffee, rest days, "will lifting make me bulky". Avoid gym jargon in the hook (sets, failure, loading, hypertrophy, RIR).
+- The hook is the viewer's problem or a belief they hold, in plain words, e.g. "Sore after every workout?" or "Walk 10,000 steps or it doesn't count?".
+- Broad topics so far did best (protein 845, motivation 556, tired 439, sleep 435) vs jargon topics (creatine 191, sets 50, failure 22). This is a hypothesis, not proven: judge each video only after 48 hours.
+
+## BACKLOG (broad, verify every claim from a real source first)
+Is 10,000 steps a myth, does coffee before a workout help, does fasted cardio burn more fat, does lifting make women bulky, do you need rest days, morning vs evening workouts, does alcohol hurt muscle gain, does sweating mean fat loss, are cheat days useful, how long until you see results, does muscle turn into fat, is sitting all day undoing your workout, is breakfast the most important meal, how much sleep do you need to recover, do you really need to warm up, does age stop muscle building, does creatine make you bald (only with a real source).
