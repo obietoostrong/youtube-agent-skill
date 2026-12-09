@@ -13,6 +13,13 @@ Goal: one new vertical Short per day for Stronger Daily (YouTube @strongerdaily9
 ## PRIORITY: monetization (set Dec 9)
 Goal is earning as fast as the platforms honestly allow. That means: (1) subscriber/follower growth first (YPP needs subscribers; TikTok programs need followers), (2) every video ends by naming the series and asking for the follow in one line, (3) avoid the "template / mass-produced" look, since YouTube's inauthentic-content policy can remove monetization for the whole channel: vary the hook style, scene layout and angle across days, and add a genuine takeaway the viewer can use, (4) never claim earnings, never promise results, never buy followers or use engagement tricks.
 
+## Channel safety checklist (YouTube monetization)
+- Every YouTube description says: "Narration is AI-generated. Animation is original." and keeps the source link and the not-medical-advice line.
+- Remind the owner to answer YouTube's altered/synthetic content question honestly at upload.
+- Health claims: only what a real source supports, phrased as "linked to"/"found", never cure, treatment, diagnosis or guaranteed-result language, no advice to stop medication.
+- Never reuse or reupload the same video under a new title (duplicates risk the reused/inauthentic content policy).
+- Never copy another channel's script, title or footage.
+
 ## Retention lessons (from the protein Short, YouTube Studio, Dec 7)
 - Viewers held ~100% for the first ~6 s (the on-screen hook works), then dropped when the line explaining the study began, and fell again right when the standalone CTA scene started (~0:21 of 26 s).
 - So: give the PAYOFF (the answer) within the first 5 seconds, then the source in one short line. No slow study-description lines before the payoff.
