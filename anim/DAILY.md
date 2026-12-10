@@ -27,7 +27,7 @@ Goal is earning as fast as the platforms honestly allow. That means: (1) subscri
 - Target 15-22 seconds total, not 30-36.
 
 ## COVERED
-stretching before workouts, cold plunge after lifting, no motivation habits, can't sleep room, always tired exercise, protein timing (long + 3 Shorts), creatine loading, muscle soreness, how many sets per week for growth, training to failure, 10,000 steps.
+stretching before workouts, cold plunge after lifting, no motivation habits, can't sleep room, always tired exercise, protein timing (long + 3 Shorts), creatine loading, muscle soreness, how many sets per week for growth, training to failure, 10,000 steps, coffee before a workout, fasted cardio.
 
 ## Topic rules (set Dec 9 after views fell on gym-jargon topics)
 - Pick BROAD topics a casual viewer feels personally: sleep, soreness, steps, weight loss, coffee, rest days, "will lifting make me bulky". Avoid gym jargon in the hook (sets, failure, loading, hypertrophy, RIR).
