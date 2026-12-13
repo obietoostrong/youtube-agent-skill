@@ -20,6 +20,12 @@ Goal is earning as fast as the platforms honestly allow. That means: (1) subscri
 - Never reuse or reupload the same video under a new title (duplicates risk the reused/inauthentic content policy).
 - Never copy another channel's script, title or footage.
 
+## FORMAT MIX (set Dec 13: myth-only videos did not trend)
+Our winners-by-pattern from the niche scan were outcome hooks ("what happens if you do X every day"), not myth checks. Alternate days between:
+A) OUTCOME: "What happens if you [simple habit]?" answered by a real study (big number on screen, e.g. 10-20% lower risk). Say "linked to", never "causes".
+B) MYTH: "[Belief]? Not so fast" with the verdict stamp.
+Outcome ideas: walk daily, lift 1 hour a week (done), sleep 7-9 hours, drink water before meals, add 10 minutes of stairs, cut sitting, protein at breakfast. The verdict scene now shows a SUBSCRIBE button: keep the spoken follow ask short.
+
 ## Retention lessons (from the protein Short, YouTube Studio, Dec 7)
 - Viewers held ~100% for the first ~6 s (the on-screen hook works), then dropped when the line explaining the study began, and fell again right when the standalone CTA scene started (~0:21 of 26 s).
 - So: give the PAYOFF (the answer) within the first 5 seconds, then the source in one short line. No slow study-description lines before the payoff.
@@ -27,7 +33,7 @@ Goal is earning as fast as the platforms honestly allow. That means: (1) subscri
 - Target 15-22 seconds total, not 30-36.
 
 ## COVERED
-stretching before workouts, cold plunge after lifting, no motivation habits, can't sleep room, always tired exercise, protein timing (long + 3 Shorts), creatine loading, muscle soreness, how many sets per week for growth, training to failure, 10,000 steps, coffee before a workout, fasted cardio, alcohol and muscle gain.
+stretching before workouts, cold plunge after lifting, no motivation habits, can't sleep room, always tired exercise, protein timing (long + 3 Shorts), creatine loading, muscle soreness, how many sets per week for growth, training to failure, 10,000 steps, coffee before a workout, fasted cardio, alcohol and muscle gain, lifting one hour a week (outcome format).
 
 ## Topic rules (set Dec 9 after views fell on gym-jargon topics)
 - Pick BROAD topics a casual viewer feels personally: sleep, soreness, steps, weight loss, coffee, rest days, "will lifting make me bulky". Avoid gym jargon in the hook (sets, failure, loading, hypertrophy, RIR).

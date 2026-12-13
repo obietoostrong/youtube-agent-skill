@@ -118,6 +118,7 @@ const SCENES = {
   g_verdict(lt, D) {
     const d = CURSC.data; let g = wbg('#241a3c', '#120d24', lt) + title(d.title || 'VERDICT', lt, 110);
     const ls = d.stamp || []; g += grp(960, 520, eBack((lt - 0.6) / 0.6), rect(-660, -150, 1320, 300, d.color || '#5bd18a', 40) + ls.map((l, i) => text(0, ls.length > 1 ? -10 + i * 110 : 30, l, 100, '#0b1020')).join(''));
+    g += grp(960, 800, eBack((lt - 1.2) / 0.5) * (1 + Math.sin(lt * 5) * 0.03), rect(-300, -62, 600, 124, '#ff2d55', 62) + `<text y="22" font-size="64" font-weight="900" text-anchor="middle" fill="#fff">SUBSCRIBE</text>`);
     return g + lifter(330, 900, 1.2, lt * 0.3);
   },
   cr_hook(lt, D) {
