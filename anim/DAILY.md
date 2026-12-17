@@ -40,5 +40,9 @@ stretching before workouts, cold plunge after lifting, no motivation habits, can
 - The hook is the viewer's problem or a belief they hold, in plain words, e.g. "Sore after every workout?" or "Walk 10,000 steps or it doesn't count?".
 - Broad topics so far did best (protein 845, motivation 556, tired 439, sleep 435) vs jargon topics (creatine 191, sets 50, failure 22). This is a hypothesis, not proven: judge each video only after 48 hours.
 
+## DATA (Dec 17, owner's Studio, views in first 1d22h, last 10 Shorts)
+10,000 steps 917; protein window 844; always tired 439; creatine loading 191; one night no sleep 80; sets 51; fasted cardio 28; alcohol 27; failure 25; women bulky 24 (not ours).
+Rule: pick EVERYDAY-HABIT topics with a number people already know (steps, protein grams, hours of sleep, water, coffee, sitting). Avoid training jargon (sets, failure, fasted, alcohol gains). Small sample, keep testing.
+
 ## BACKLOG (broad, verify every claim from a real source first)
 Is 10,000 steps a myth, does coffee before a workout help, does fasted cardio burn more fat, does lifting make women bulky, do you need rest days, morning vs evening workouts, does alcohol hurt muscle gain, does sweating mean fat loss, are cheat days useful, how long until you see results, does muscle turn into fat, is sitting all day undoing your workout, is breakfast the most important meal, how much sleep do you need to recover, do you really need to warm up, does age stop muscle building, does creatine make you bald (only with a real source).
